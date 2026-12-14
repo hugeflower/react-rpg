@@ -31,8 +31,7 @@ function Game() {
     const [tutorialDone, setTutorialDone] = useState(false)
     const [players, setPlayers] = useState<[string, string] | null>(null)
     const [turnCount, setTurnCount] = useState(0)
-    const currentPlayerIndex = turnCount % 2
-    const phase = turnCount === 0 ? 2 : turnCount < PHASE_4_START_TURN ? 3 : 4
+    const currentPlayerIndex = (turnCount - 1 ) % 2
     const [phaseDialogOpen, setPhaseDialogOpen] = useState(false)
     const { t } = useTranslation()
 
@@ -43,10 +42,13 @@ function Game() {
     useEffect(() => {
         if (!players || !tutorialDone || phaseDialogOpen) return
         startTurn()
-    }, [players, tutorialDone, turnCount, phaseDialogOpen])
+    }, [players, tutorialDone, turnCount, phaseDialogOpen, startTurn])
+
+    const startedTurn = useRef<number | null>(null)
 
     function startTurn(): void {
-        if (pendingChoice) return
+        if (startedTurn.current === turnCount) return
+        startedTurn.current = turnCount
         if (turnCount === 0) {
             setPendingChoice([firstCard])
             return
@@ -118,14 +120,10 @@ function Game() {
             >
             </img>
             <div style={{position: "absolute", left: "10px", width: "18%", zIndex: 2}}>
-                {players && (
-                    <div style={{marginBottom: "10px", fontWeight: 700}}>
-                        {currentPlayerIndex === null
-                        ? t('turn.phase2')
-                        : t('turn.label', {number: turnCount, name: players[currentPlayerIndex]})
-                        }
-                    </div>
-                )}
+                <div style={{marginBottom: "10px", fontWeight: 700, minHeight: "1.5rem"}}>
+                    {players && turnCount > 0 && turnCount < PHASE_4_START_TURN &&
+                        t('turn.label', {number: turnCount, name: players[currentPlayerIndex]})}
+                </div>
                 <div style={{marginBottom: "20px"}}>
                     <Deck cards={deck} onClick={() => {}} hidden={true} draggable={false}/>
                 </div>

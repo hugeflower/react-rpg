@@ -53,6 +53,24 @@ const fr = {
   turn: {
     phase2: "Phase 2 : La soirée",
     label: "Tour {{number}} : c'est au tour de {{name}}" },
+  phase4: {
+    title: "Phase 4: Le matin",
+    text: "La nuit blanche est terminée, et il est temps pour les\n" +
+        "personnages, le corps engourdi et les yeux bouffis, de se\n" +
+        "lever et de transformer leurs ruminations nocturnes en\n" +
+        "action. Si la nuit leur a porté conseil, alors ils auront une\n" +
+        "idée plus claire de la direction vers laquelle ils souhaitent\n" +
+        "voir leur relation de couple se diriger. Chaque joueur pige\n" +
+        "sept cartes puis en joue trois en une seule fois, en décrivant,\n" +
+        "pour chaque carte jouée, une action qu’un des personnages\n" +
+        "prend à son réveil. Les cartes avec une valeur numérique\n" +
+        "représentent une action qui va pousser le couple vers la\n" +
+        "rupture, qui va solidifier les frontières entre les deux\n" +
+        "personnages. Les cartes de figure représentent un pas vers\n" +
+        "la réconciliation, vers la réaffirmation de leur engagement\n" +
+        "et leur amour. Ces actions sont placées à part, indépendamment\n" +
+        "des oreillers."
+  },
   sideButtons: {
     addPillow: "Ajouter un oreiller",
     removePillow: "Enlever un oreiller",

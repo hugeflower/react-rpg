@@ -51,7 +51,8 @@ const en = {
   drawChoice: { firstTurn: "Your first card: drag it onto the pillow", chooseOne: "Choose a card and drag it onto a pillow" },
   turn: {
     phase2: "Phase 2: The evening",
-    label: "Turn {{number}}: {{name}}'s turn" },
+    label: "Turn {{number}}: {{name}}'s turn",
+  },
   sideButtons: {
     addPillow: "Add a Pillow",
     removePillow: "Remove a Pillow",
